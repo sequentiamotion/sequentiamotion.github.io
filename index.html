@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sequentia Motion</title>
-<meta name="description" content="Sequentia Motion – twórca i wydawca gier mobilnych. Independent mobile game developer and publisher.">
+<meta name="description" content="Sequentia Motion – independent mobile game developer and publisher. Twórca i wydawca gier mobilnych.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
@@ -27,6 +27,7 @@ h2{font-weight:700;font-size:26px;letter-spacing:-.01em;margin:24px 0 8px}
 .game p{margin:4px 0 0;color:#c9b393;font-size:14px}
 p{margin:8px 0}
 footer{text-align:center;color:var(--mocha2);font-size:13px;padding:16px;border-top:1px solid var(--sand)}
+nav a.on{font-weight:700;text-decoration:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 72 44">
 <path d="M0 3.5 Q0 0 3.5 2.1 L34 18.5 Q37.5 22 34 25.5 L3.5 41.9 Q0 44 0 40.5 Z" fill="#D9C6B0"/>
@@ -34,19 +35,10 @@ footer{text-align:center;color:var(--mocha2);font-size:13px;padding:16px;border-
 <path d="M28 3.5 Q28 0 31.5 2.1 L62 18.5 Q65.5 22 62 25.5 L31.5 41.9 Q28 44 28 40.5 Z" fill="#7A1F2E"/></symbol></svg>
 <header>
 <h1 class="wm" aria-label="Sequentia Motion"><span class="s">SEQUENTIA</span><span class="m"><svg viewBox="0 0 72 44"><use href="#mark"/></svg>MOTION</span></h1>
-<p class="tag">Gry mobilne · Mobile games</p>
+<p class="tag">Mobile games · Gry mobilne</p>
 </header>
-<nav><a href="#pl">Polski</a> <a href="#en">English</a></nav>
+<nav><a href="#en">English</a> <a href="#pl">Polski</a></nav>
 <main>
-<section id="pl" lang="pl">
-<h2>O nas</h2>
-<p>Sequentia Motion tworzy i wydaje gry na telefony. Stawiamy na proste, wciągające gry w stylu pixel art, bez reklam.</p>
-<h2>Nasze gry</h2>
-<a class="game" href="basement-boss/"><img src="basement-boss/ikona.png" alt="Basement Boss: Idle Tycoon"><div><h3>Basement Boss: Idle Tycoon</h3><p>Klikacz biznesowy: od piwnicy do penthouse'u. Android.</p></div></a>
-<p>Każda gra ma na swojej stronie własną politykę prywatności. <a href="basement-boss/#pl-privacy">Polityka prywatności Basement Boss: Idle Tycoon</a></p>
-<h2>Dane firmy</h2>
-<p>Sequentia Motion - Aleksander Łuczak<br>Rynek 16, 58-100 Świdnica, Polska<br>NIP 8842841833<br>E-mail: <a href="mailto:sequentiamotion.al@gmail.com">sequentiamotion.al@gmail.com</a></p>
-</section>
 <section id="en" lang="en">
 <h2>About us</h2>
 <p>Sequentia Motion develops and publishes mobile games. We make simple, engaging pixel art games with no ads.</p>
@@ -56,6 +48,27 @@ footer{text-align:center;color:var(--mocha2);font-size:13px;padding:16px;border-
 <h2>Company details</h2>
 <p>Sequentia Motion - Aleksander Łuczak<br>Rynek 16, 58-100 Świdnica, Poland<br>Tax ID (NIP): 8842841833<br>E-mail: <a href="mailto:sequentiamotion.al@gmail.com">sequentiamotion.al@gmail.com</a></p>
 </section>
+<section id="pl" lang="pl">
+<h2>O nas</h2>
+<p>Sequentia Motion tworzy i wydaje gry na telefony. Stawiamy na proste, wciągające gry w stylu pixel art, bez reklam.</p>
+<h2>Nasze gry</h2>
+<a class="game" href="basement-boss/#pl"><img src="basement-boss/ikona.png" alt="Basement Boss: Idle Tycoon"><div><h3>Basement Boss: Idle Tycoon</h3><p>Klikacz biznesowy: od piwnicy do penthouse'u. Android.</p></div></a>
+<p>Każda gra ma na swojej stronie własną politykę prywatności. <a href="basement-boss/#pl-privacy">Polityka prywatności Basement Boss: Idle Tycoon</a></p>
+<h2>Dane firmy</h2>
+<p>Sequentia Motion - Aleksander Łuczak<br>Rynek 16, 58-100 Świdnica, Polska<br>NIP 8842841833<br>E-mail: <a href="mailto:sequentiamotion.al@gmail.com">sequentiamotion.al@gmail.com</a></p>
+</section>
 </main>
 <footer>© 2026 Sequentia Motion - Aleksander Łuczak</footer>
+<script>
+(function(){
+function show(){
+var h=decodeURIComponent(location.hash.slice(1)),t=h&&document.getElementById(h),s=t&&t.closest('section[lang]'),secs=document.querySelectorAll('main section[lang]'),l=s?s.id:'en';
+secs.forEach(function(e){e.hidden=e.id!==l});
+document.documentElement.lang=l;
+document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+l)});
+if(t&&t!==s)t.scrollIntoView();
+}
+window.addEventListener('hashchange',show);show();
+})();
+</script>
 </body></html>
