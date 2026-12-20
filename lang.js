@@ -33,7 +33,7 @@ function show(){
  if(s){try{localStorage.setItem(KEY,l)}catch(e){}}
  secs.forEach(function(e){e.hidden=e.id!==l});
  document.documentElement.lang=HTML_LANG[l]||l;
- btn.innerHTML='<img src="'+base+'flags/'+l+'.png" alt=""><span class="car">▼</span>';
+ btn.innerHTML='<img src="'+base+'flags/'+l+'.png" alt="">';
  btn.setAttribute('aria-label','Language: '+NAMES[l]);
  list.querySelectorAll('a').forEach(function(a){a.setAttribute('aria-current',a.dataset.l===l?'true':'false')});
  document.querySelectorAll('[data-t-en]').forEach(function(e){var v=e.getAttribute('data-t-'+l);e.textContent=v!==null?v:e.getAttribute('data-t-en')});
