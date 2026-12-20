@@ -9,7 +9,8 @@ var HTML_LANG={pt:'pt-BR',zh:'zh-Hans'};
 var KEY='sm_lang';
 var base=(document.currentScript&&document.currentScript.src||'').replace(/lang\.js.*$/,'');
 var secs=[].slice.call(document.querySelectorAll('main section[lang]'));
-var have=secs.map(function(s){return s.id});
+var ORDER=['en','es','de','pl','pt','fr','ja','zh','ko']; /* order in the flag menu: Polish 4th */
+var have=secs.map(function(s){return s.id}).sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b)});
 var box=document.createElement('div');box.className='lsw';
 var btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');
 var list=document.createElement('ul');list.hidden=true;
