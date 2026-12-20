@@ -1,6 +1,6 @@
 /* Language switcher shared by all pages.
    Each page has <main><section lang="xx" id="xx">…</section>…</main>, English first.
-   English is the default; the visitor's pick is remembered (localStorage) across pages.
+   Order: link (#xx), the visitor's flag pick (localStorage), the phone/browser language, then English.
    Links like page/#pl-privacy open the right language and scroll to that heading.
    Elements with data-t-xx="…" get their text swapped for the current language. */
 (function(){
@@ -27,10 +27,11 @@ btn.addEventListener('click',function(e){e.stopPropagation();open(list.hidden)})
 document.addEventListener('click',function(e){if(!box.contains(e.target))open(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);btn.focus()}});
 function saved(){try{var v=localStorage.getItem(KEY);return have.indexOf(v)>=0?v:null}catch(e){return null}}
+function device(){var ls=navigator.languages||[navigator.language||''];for(var i=0;i<ls.length;i++){var p=String(ls[i]).toLowerCase().split('-')[0];if(have.indexOf(p)>=0)return p}return null}
 function pick(l){try{localStorage.setItem(KEY,l)}catch(e){}open(false);if(location.hash==='#'+l)show();else location.hash=l;window.scrollTo(0,0)}
 function show(){
  var h=decodeURIComponent(location.hash.slice(1)),t=h&&document.getElementById(h),s=t&&t.closest('main section[lang]');
- var l=s?s.id:(saved()||'en');
+ var l=s?s.id:(saved()||device()||'en');
  if(s){try{localStorage.setItem(KEY,l)}catch(e){}}
  secs.forEach(function(e){e.hidden=e.id!==l});
  document.documentElement.lang=HTML_LANG[l]||l;
